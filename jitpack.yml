@@ -1,0 +1,8 @@
+jdk:
+  - openjdk17
+before_install:
+  - curl -sLO https://services.gradle.org/distributions/gradle-9.9.2-bin.zip
+  - unzip -q gradle-9.9.2-bin.zip
+  - export PATH="$PWD/gradle-9.9.2/bin:$PATH"
+install:
+  - gradle :videxpulse-sdk:publishToMavenLocal --no-daemon
