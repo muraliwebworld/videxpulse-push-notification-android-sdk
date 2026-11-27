@@ -15,8 +15,10 @@ jobs:
         with:
           distribution: temurin
           java-version: '17'
-      - uses: gradle/actions/setup-gradle@v3
+      - uses: android-actions/setup-android@v3
+      - uses: gradle/actions/setup-gradle@v4
         with:
-          gradle-version: '8.7'
+          gradle-version: '9.9.2'
+          cache-disabled: true
       - name: Run unit tests & assemble release AAR
-        run: gradle :videxpulse-sdk:testDebugUnitTest :videxpulse-sdk:assembleRelease
+        run: gradle :videxpulse-sdk:testDebugUnitTest :videxpulse-sdk:assembleRelease --no-daemon
