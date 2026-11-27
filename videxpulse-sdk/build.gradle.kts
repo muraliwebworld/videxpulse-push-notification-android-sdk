@@ -40,7 +40,7 @@ afterEvaluate {
                 from(components["release"])
                 groupId = "com.github.muraliwebworld"
                 artifactId = "videxpulse-push-notification-android-sdk"
-                version = "1.0.0"
+                version = "1.0.1"
             }
         }
     }

@@ -54,8 +54,16 @@ open class VidexpulseMessagingService : FirebaseMessagingService() {
             manager.createNotificationChannel(channel)
         }
 
+        val resolvedIcon = listOf(
+            cfg?.smallIconResId ?: 0,
+            resources.getIdentifier("ic_notification", "drawable", packageName),
+            resources.getIdentifier("ic_stat_ic_notification", "drawable", packageName),
+            applicationInfo.icon,
+            android.R.drawable.ic_dialog_info
+        ).firstOrNull { it != 0 } ?: android.R.drawable.ic_dialog_info
+
         val builder = NotificationCompat.Builder(this, channelId)
-            .setSmallIcon(applicationInfo.icon)
+            .setSmallIcon(resolvedIcon)
             .setContentTitle(title)
             .setContentText(body)
             .setAutoCancel(true)

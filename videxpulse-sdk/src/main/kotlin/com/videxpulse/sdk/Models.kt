@@ -5,6 +5,7 @@ data class VidexpulseConfig(
     val appId: String,
     val defaultChannelId: String = "videxpulse_default",
     val defaultChannelName: String = "General Notifications",
+    val smallIconResId: Int = 0,
     val publishTokenProvider: suspend () -> String
 ) {
     val normalizedBaseUrl: String
